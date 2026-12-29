@@ -1,45 +1,50 @@
-# Two numerical tests for the qubit depolarizing threshold
+# The qubit depolarizing threshold and local stability of repetition codes
 
-**Preliminary numerical results · Independent review pending**
+**Preliminary results. Independent mathematical review is pending.**
 
-Two new parameter sets for [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) pass both numerical inequalities. The larger total Pauli error is **0.2214483881**. If the analytic argument extends to these parameters, the unassisted quantum capacity is positive at this noise level.
+The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448405**. At **0.221448400** the calculation also clears the original program's additional margin. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at the larger point.
 
-The question is how much noise a qubit can tolerate while still allowing reliable quantum communication at a positive rate. In the notation of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ is the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The code calls this total $p$. The larger point exceeds [Osman's announced value](https://github.com/jpbruneton/open_quantum_problems/issues/231) of $0.221448132226962043$ by **0.000000255873037957**. This difference measures noise tolerance. It gives no communication rate.
+Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
 
-## What the checks establish
+## 1. Two further numerical certificates
 
-Both runs start from integer inputs. The angle check sums 64 Pauli terms exactly and bounds the inverse trigonometric functions with rational arithmetic. The harmonic check uses interval arithmetic across the full height grid, including interpolation and tail bounds. The links in the first column open the recorded runs.
+Following [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ denotes the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The verifiers call this total $p$.
 
-| Total error $q$ | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin, rounded |
-|---|---|---:|---:|---:|
+The new largest point raises the tested noise by **0.0000000169** over [the first revision of this repository](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/35e453bd2328451ae82f6e4025b65644ece24c8f) and by **0.000000272773037957** over [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231). This change measures noise tolerance. It gives no communication rate.
+
+| Total error $q$ and replay log | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin $\Delta$, rounded |
+|---|---:|---:|---:|---:|
+| [0.221448405](certificate_221448405/replay.txt) | 0.00887473363368 | 262,144 | $5.41\times10^{-15}$ | $7.89968\times10^{-9}$ |
+| [0.221448400](certificate_2214484/replay.txt) | 0.00887433112973 | 262,144 | $8.78\times10^{-15}$ | $6.09774\times10^{-8}$ |
 | [0.2214483881](certificate_2214483881/replay.txt) | 0.00887337310112 | 262,144 | $2.99\times10^{-15}$ | $1.30519\times10^{-8}$ |
 | [0.221448372051](certificate_221448372051/replay.txt) | 0.0088720808963 | 131,072 | $7.04\times10^{-14}$ | $4.14293\times10^{-8}$ |
 
-**The larger point passes the strict positivity test but falls below the original program's extra margin of $4\times10^{-8}$.** The smaller point clears both thresholds. [Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires a positive harmonic margin $\Delta$ and then a choice $0<4\epsilon<\Delta$. Both runs allow $\epsilon=10^{-9}$.
+[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. All four certificates allow $\epsilon=10^{-9}$. The points at 0.221448400 and 0.221448372051 also clear the original program's extra check $\Delta>4\times10^{-8}$. The point at 0.221448405 does not clear that extra check.
 
-## What remains open
+**What changed.** Relative to 0.2214483881, the two new runs keep the sender profile, three-use seed and height resolution. They share a revised set of 335 column coefficients. Each has its own exponent and lift. The search accounted for the effect of raising the boundary on neighboring heights. The final verification uses only the resulting integer inputs. See [parameters and assumptions](PARAMETERS.md).
 
-Both points lie outside the small interval treated in the original proof. The three-use seed and the interval routines in `booster.py` are unchanged. The sender profile, analytic column coefficients, exponent, auxiliary noise and integer lift changed. The larger point also doubles the height resolution. Each run sets the auxiliary noise equal to the physical noise.
+**What needs review.** These points are outside the original narrow interval. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. Both new runs reuse the upstream interval library. No practical block length, global optimum or priority claim follows.
 
-- **Analytic review.** The [parameter note](PARAMETERS.md) identifies where the frequency argument, column estimates and transfer to a finite block still need checking for these substitutions.
-- **Independent replication.** Both checks use the same upstream interval library. The logs document local replays. An independent implementation of the full calculation and a formal proof remain outstanding.
-- **Scope.** The exact threshold, a practical block length and an achievable rate are unknown here. No claim of global optimality or priority is made.
+## 2. Repetition codes and finite-block searches
 
-## Reproduce
+For each integer $2\le n\le64$, consider the equal mixture of the two constant bit strings. At its **own** coherent-information zero we obtain a strict local maximum up to independent physical qubit rotations. We give a symmetry reduction, a separate argument allowing rank increases, and interval checks for the resulting formulas. No neighborhood radius is claimed. At $q=0.221449$ the same input is a saddle if its logical state is allowed to vary. These are local statements about the specified input.
 
-Use Python 3.12 from the repository root. The first command checks the pinned files and recomputes the angle inequalities with the standard library. It does not recompute the contours. The last two commands re-evaluate each certificate from its integer inputs.
+- [Derivation and scope](repetition/PROOF.md) and [interval results for the 63 lengths](repetition/replay.txt).
+- [Numerical checks and a finite-difference discrepancy](repetition/README.md). The GPU full-spectrum difference test failed its tolerance. An independent derivative calculation agrees with the analytical branches.
+- [516 finite-code snapshots and CPU replay](finite_codes/README.md). All stored states at $q=0.221449$ had negative coherent information. This finite search gives no global upper bound.
+
+## Reproduction
+
+Use Python 3.12 from the repository root. The first command uses only the standard library. It verifies pinned inputs and recomputes the four angle inequalities. The remaining commands evaluate the two new harmonic comparisons from raw inputs and run the independent repetition-code study.
 
 ~~~sh
 python -B check_inputs.py
 python -m pip install -r requirements.txt
-python -B -u certificate_221448372051/verify_release.py 2
-python -B -u certificate_2214483881/verify_release.py 4
+python -B -u certificate_221448405/verify_release.py 4
+python -B -u certificate_2214484/verify_release.py 4
+python -B -u repetition/verify_local.py
 ~~~
 
-The final argument sets the number of workers. The reference runs used two and four workers, respectively. Each full check should end with a PASS line for its own noise parameter. The supplied logs are for comparison. The verifier reads no saved contour tables. Use verify_release.py for these parameters. Running the unmodified upstream booster.py directly invokes its original experiment.
+To replay the first two points, run the same verification entry point in certificate_2214483881 with four workers or certificate_221448372051 with two workers. The finite sample replay has separate [NumPy and SciPy instructions](finite_codes/README.md).
 
-## Scope and attribution
-
-This preliminary note builds on [Osman's versioned work](https://doi.org/10.5281/zenodo.25725724). Both copies of the upstream code retain the original MIT notice. The files reproduce the two selected certificates. The full search is outside the scope of this release.
-
-AI assistance was used in the parameter search, implementation, numerical checks and drafting. Independent checks and corrections are welcome.
+The upstream code retains its MIT notices. See [Osman's archived version](https://doi.org/10.5281/zenodo.25725724). The release includes verification data and scripts. The parameter optimizer and internal research environment are outside its scope. AI assistance was used for derivations, search, implementation, numerical checks and drafting. Corrections and independent replications are welcome.

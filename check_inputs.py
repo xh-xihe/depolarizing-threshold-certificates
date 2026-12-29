@@ -11,6 +11,10 @@ POINTS = [
      "e2fbb3c5b0ee51f2b7b45ebbe05872b922822e07b279568ae49cf7014a3be46c"),
     ("2214483881", "0.00887337310112", 262144,
      "e362254e5efcaf077d14440a394ab82dafccc5f7c75eb477dc0cb95597fe63e0"),
+    ("2214484", "0.00887433112973", 262144,
+     "13d9cacf97a07535efece54ab7f5d1360e0c4c9901dcf2cf93f136b7b887fc07"),
+    ("221448405", "0.00887473363368", 262144,
+     "22a2b45914d7b7fb1b0e9f8b40e68876e16ffbcfb126aca7a010e8aee97b1667"),
 ]
 
 def require(value, message):
@@ -40,4 +44,4 @@ def check(label, exponent, cells, manifest_digest):
 if __name__ == "__main__":
     for point in POINTS:
         check(*point)
-    print("Input and angle checks passed. Run both full verifiers to check the harmonic margins.")
+    print("Input and angle checks passed. Run each full verifier to check its harmonic margin.")

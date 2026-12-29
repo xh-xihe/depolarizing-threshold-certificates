@@ -1,12 +1,12 @@
 # What must be checked when changing the parameters
 
-The two experiments are pointwise. Each uses one rational value $q$ and one exponent $s$. We use the unassisted qubit channel
+The four experiments are pointwise. Each uses one rational value $q$ and one exponent $s$. We use the unassisted qubit channel
 
 $$
 \mathcal D_q(\rho)=(1-q)\rho+\frac q3(X\rho X+Y\rho Y+Z\rho Z).
 $$
 
-The analytic reference is [Luqman Osman, commit 1f215b5a](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3). That work analyzes a fixed exponent in a small interval around its own crossing. Our two values are outside that interval. We evaluate the numerical hypotheses directly at the new points. We do not use the old root bracket or extrapolate an angle derivative.
+The analytic reference is [Luqman Osman, commit 1f215b5a](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3). That work analyzes a fixed exponent in a small interval around its own crossing. Our four values are outside that interval. We evaluate the numerical hypotheses directly at the new points. We do not use the old root bracket or extrapolate an angle derivative.
 
 ## 1. Base experiment and harmonic comparison
 
@@ -20,14 +20,20 @@ $$
 
 The [spin calculation](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/04_spins.md) uses $b_*=\log 2+B_*$. Substituting this identity explains the $\log 2$ term when comparing the displayed expression with Eq. (5).
 
+The two new certificates use the same three-use seed, integer profile and grid as the previous 0.2214483881 run. The 335 integer wave coefficients differ from that run. To choose them we estimated the neighboring-height cost of boundary lifts, then interpolated between the earlier wave and a trial from an adjoint-gradient search. The final interpolation retained 80% of that change before rounding. The approximate screening objective plays no role in the proof. Both new points use the same revised wave. Their integer lifts and exponents are different.
+
 The supplied verifier calls the original interval routines with the new inputs. It recomputes moment bounds, receiver costs, poles, the contour estimates and the harmonic extension. Adjacent segments share an endpoint. At a shared node it uses a componentwise maximum of the two upper bounds. The new grid size changes the height step, Fourier weights, curvature corrections and tail checks. The cost includes twice the uniform upward shift, including when that shift is nonzero.
 
-The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequality (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires $\Delta>0$ and then a fixed $\epsilon>0$ with $4\epsilon<\Delta$. For both certificates here, $\epsilon=10^{-9}$ satisfies this last inequality. The reference logs give the following interval enclosures.
+The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequality (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires $\Delta>0$ and then a fixed $\epsilon>0$ with $4\epsilon<\Delta$. For all four certificates here, $\epsilon=10^{-9}$ satisfies this last inequality. The reference logs give the following interval enclosures.
 
 | $q$ | Enclosed margin |
 |---|---|
 | 0.221448372051 | $4.1429321099882618729324960\times10^{-8}\ \pm 4.36\times10^{-34}$ |
 | 0.2214483881 | $1.3051887066709696432711393\times10^{-8}\ \pm 7.09\times10^{-34}$ |
+| 0.221448400 | $6.0977411035113259600384623\times10^{-8}\ \pm 4.80\times10^{-34}$ |
+| 0.221448405 | $7.899675985429985345317564\times10^{-9}\ \pm 6.61\times10^{-34}$ |
+
+We checked both new points with five segments, recomputed their harmonic signs from the integer tables at 176 bits, and then replayed the full calculation from the original integers with four segments and different initial guesses. The four-segment logs count 5,794,121 contour intervals per point, including shared endpoints. The physical and auxiliary probabilities agree in each run.
 
 ## 2. Three-use condition at the same noise
 
@@ -44,7 +50,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.2214483881$, the upper endpoint for $S(q)$ is $0.00887337310111700604185908162411273$. The chosen exponent is $0.00887337310112$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448405$, the upper endpoint for $S(q)$ is $0.00887473363367458196340834073972120$. The chosen exponent is $0.00887473363368$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

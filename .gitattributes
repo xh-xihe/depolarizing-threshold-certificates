@@ -1,4 +1,7 @@
 # Preserve the exact bytes used for the pinned file checks on every platform.
 certificate_2214483881/** -text
 certificate_221448372051/** -text
+certificate_221448405/** -text
+certificate_2214484/** -text
+*.npz binary
 *.gz binary

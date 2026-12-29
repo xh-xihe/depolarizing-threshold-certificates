@@ -1,0 +1,61 @@
+# What must be checked when changing the parameters
+
+The two experiments are pointwise. Each uses one rational value $q$ and one exponent $s$. We use the unassisted qubit channel
+
+$$
+\mathcal D_q(\rho)=(1-q)\rho+\frac q3(X\rho X+Y\rho Y+Z\rho Z).
+$$
+
+The analytic reference is [Luqman Osman, commit 1f215b5a](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3). That work analyzes a fixed exponent in a small interval around its own crossing. Our two values are outside that interval. We evaluate the numerical hypotheses directly at the new points. We do not use the old root bracket or extrapolate an angle derivative.
+
+## 1. Base experiment and harmonic comparison
+
+Set the auxiliary noise $p_b=q$. The additional receiver map used to match noise levels in [the original combination step](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/10_global.md) can then be the identity. The spin fraction $9117/12500$, multiplicity parameter $0.0656885714$, bias interval $[-0.6,9117/12500]$ and column widths $(141,111,83)$ are unchanged. The replacement profile, wave and lift are fixed integer data in each directory.
+
+For $V=1/(1-s)$, write the required margin using the [enclosure notation](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/06_enclosure.md) as
+
+$$
+\Delta=\mathcal H+\omega-\log 2+2A-B_* - 2H(V/2,0).
+$$
+
+The [spin calculation](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/04_spins.md) uses $b_*=\log 2+B_*$. Substituting this identity explains the $\log 2$ term when comparing the displayed expression with Eq. (5).
+
+The supplied verifier calls the original interval routines with the new inputs. It recomputes moment bounds, receiver costs, poles, the contour estimates and the harmonic extension. Adjacent segments share an endpoint. At a shared node it uses a componentwise maximum of the two upper bounds. The new grid size changes the height step, Fourier weights, curvature corrections and tail checks. The cost includes twice the uniform upward shift, including when that shift is nonzero.
+
+The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequality (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires $\Delta>0$ and then a fixed $\epsilon>0$ with $4\epsilon<\Delta$. For both certificates here, $\epsilon=10^{-9}$ satisfies this last inequality. The reference logs give the following interval enclosures.
+
+| $q$ | Enclosed margin |
+|---|---|
+| 0.221448372051 | $4.1429321099882618729324960\times10^{-8}\ \pm 4.36\times10^{-34}$ |
+| 0.2214483881 | $1.3051887066709696432711393\times10^{-8}\ \pm 7.09\times10^{-34}$ |
+
+## 2. Three-use condition at the same noise
+
+Following the [seed calculation](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/07_seed.md), each angle.py evaluates all 64 Pauli words by integer arithmetic. A common scaling of the four moments cancels in
+
+$$
+r=\frac{\alpha+\beta-k-l}{k-l},\qquad
+g=\frac{\alpha-\beta}{k-l},\qquad z=\sqrt{r^2-1}.
+$$
+
+The code checks parity, centering, moment inequalities, $1<g<2$ and $1<r<1+g$. Integer square-root bounds and rational alternating-series enclosures give
+
+$$
+S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
+$$
+
+At $q=0.2214483881$, the upper endpoint for $S(q)$ is $0.00887337310111700604185908162411273$. The chosen exponent is $0.00887337310112$. Rounding both to the same short decimal before comparison would lose the sign.
+
+## 3. Conditional inference
+
+Under the zero-capacity hypothesis, the [binary](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/01_binary.md), [marking](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/02_marks.md) and frequency arguments would force a power inequality on every finite tensor power $F$ of the physical channel,
+
+$$
+|\langle v|F^*(X)|u\rangle|^2
+\leq \langle u|F^*(X^\dagger X)|u\rangle^{1-s}
+\langle u|F^*(XX^\dagger)|u\rangle^s.
+$$
+
+Here $u,v$ are unit vectors and $X$ denotes an arbitrary output operator. The strict angle inequality is the input to the cancellation, [Gaussian angle](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/09_angles.md) and [ordered-moment transfer](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/08_transfer.md) arguments that would give a finite-block violation at the same $s$. Their conjunction yields the conditional positive-capacity claim.
+
+The most useful independent checks would examine the frequency argument, the applicability of the [analytic column estimates](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/05_column.md) to the changed inputs and grid, and the limit back to a finite physical block. The code establishes the numerical signs. It cannot settle those analytic questions on its own.

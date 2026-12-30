@@ -22,6 +22,8 @@ The [spin calculation](https://github.com/frostlinex/depolarizing-capacity-thres
 
 For the seven points from 0.221448470 through 0.221448487 we kept the three-use seed and height grid. We varied the sender profile together with the wave, exponent and lift. In the later searches we recomputed the active receiver constraints during optimization. The search scores play no role in verification. At 0.221448487 the [replay](certificate_221448487/replay.txt) covered 5,892,274 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
+At 0.221448488 we removed the constraints fixing all three column values at one contour height during the search. We continued to check the entire contour in the verifier. The three-use seed and height grid are unchanged. At 0.221448488 the [replay](certificate_221448488/replay.txt) covered 5,892,724 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
 At 0.221448450 we kept the three-use seed, integer sender profile and height grid of 0.221448405. We estimated the effect of each coefficient on the cost after several steps of the nonnegative lift solver, including the effects on neighboring heights. We constrained the values of the three complex columns at a limiting left-boundary height during each local update. We then rescored candidate waves on a finer grid and rounded the coefficients to integers. The search objective does not enter the verification.
@@ -47,6 +49,7 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448480 | $4.0232817263145468142418836\times10^{-8}\ \pm 5.13\times10^{-34}$ |
 | 0.221448481 | $4.180918002098990118533169\times10^{-9}\ \pm 7.68\times10^{-34}$ |
 | 0.221448487 | $5.23414770972019819574472\times10^{-10}\ \pm 4.62\times10^{-34}$ |
+| 0.221448488 | $9.425097037369644023716462\times10^{-9}\ \pm 9.27\times10^{-34}$ |
 
 At 0.221448465 both the initial calculation and the [full replay](certificate_221448465/replay.txt) used four segments. The replay covered 5,889,082 contour intervals including shared endpoints. We also recomputed the harmonic comparison using the stored integer tables at 176 bits. The numerical checks share the same underlying interval library.
 
@@ -67,7 +70,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.221448487$, the upper endpoint for $S(q)$ is $0.00888133224609824486559924482547380$. The chosen exponent is $0.00888133224610$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448488$, the upper endpoint for $S(q)$ is $0.00888141268847137653554231953700728$. The chosen exponent is $0.00888141268848$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

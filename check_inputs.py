@@ -53,6 +53,12 @@ POINTS = [
      "bb415c8dbfbcbf3d3c10cb5745d1efa6eac98b94f7f892bce75c39df9fd253a1"),
     ("221448504", "0.00888269967310", 262144,
      "9afec91e7f5f61e4a55ad3e69bdec0b08f818e5ff092d9eba5ba5fd9850b9663"),
+    ("221448502_buffered", "0.00888253880963", 262144,
+     "45fb93725b49eef3282a2c21b4e296377100e180e0566174f154331202c880f3"),
+    ("221448505", "0.00888278010380", 262144,
+     "efbf6a42242d2fb530afe012bddeff29d7e1995d6e404577a5985cd8ec6ee9f8"),
+    ("221448506", "0.00888286053382", 262144,
+     "5860eef9f127d66c71c48af18b31f39b36746afa3cbd9dcd0fdfdc278661b16d"),
 ]
 
 def require(value, message):
@@ -70,7 +76,7 @@ def check(label, exponent, cells, manifest_digest):
     for key, expected in pins.items():
         require(digest(folder / key) == expected, "file changed " + key)
     cfg = json.loads((folder / "choice.json").read_bytes())
-    require(cfg["p"] == cfg["p_boost"] == "." + label, "noise mismatch")
+    require(cfg["p"] == cfg["p_boost"] == "." + label.removesuffix("_buffered"), "noise mismatch")
     require(cfg["s"] == exponent and cfg["nsteps"] == cells, "grid or exponent mismatch")
     spec = importlib.util.spec_from_file_location("angle_" + label, folder / "angle.py")
     angle = importlib.util.module_from_spec(spec)

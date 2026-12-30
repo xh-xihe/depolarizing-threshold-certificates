@@ -24,11 +24,15 @@ For the seven points from 0.221448470 through 0.221448487 we kept the three-use 
 
 From 0.221448488 through 0.221448502 we retained the three-use seed, the spin sector and the grid of 262,144 cells. We first freed the three column values at the estimated minimum of the contour decay. In subsequent searches we constrained only the first-order change of the decay at that location, updating the location after each accepted step. Finally we compared proposals at a common target noise, which exposed parameter sets that performed poorly away from the noise used to generate them.
 
-At 0.221448498 and 0.221448502 the integer wave and sender profile are identical. The exponents and the lifts were recomputed separately. The [first replay](certificate_221448498/replay.txt) clears the extra buffer and the [second replay](certificate_221448502/replay.txt) clears the strict positivity test. The [intermediate point](certificate_2214485/replay.txt) uses a different wave and profile. Each log records the complete coverage of the height grid including shared endpoints. The five-segment runs use the same interval library. External mathematical review remains open.
+In the earlier runs at 0.221448498 and 0.221448502 the integer wave and sender profile are identical. The exponents and the lifts were recomputed separately. The [first replay](certificate_221448498/replay.txt) clears the extra buffer and the [second replay](certificate_221448502/replay.txt) clears the strict positivity test. The [intermediate point](certificate_2214485/replay.txt) uses a different wave and profile. Each log records the complete coverage of the height grid including shared endpoints. The five-segment runs use the same interval library. External mathematical review remains open.
 
 At 0.221448503 we used a denser search grid for the wave and the sender profile. We retained the three-use seed and used the full verification grid for both runs. At 0.221448503 the [replay](certificate_221448503/replay.txt) covered 5,899,544 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
 At 0.221448504 and 0.221448500 we used the same wave and sender profile. We varied the exponent and recomputed the harmonic bound at each noise level. The 0.221448500 entry uses the larger of the two verified margins at that noise. At 0.221448504 the [replay](certificate_221448504/replay.txt) covered 5,900,447 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
+The three new checks at 0.221448502, 0.221448505 and 0.221448506 use the same revised wave and sender profile. We kept the three-use seed, varied the wave and profile together, then recomputed the exponent and harmonic lift at each noise level. The table shows the larger verified margin at 0.221448502. At 0.221448506 the [replay](certificate_221448506/replay.txt) covered 5,901,098 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
+The [earlier replay at 0.221448502](certificate_221448502/replay.txt) used a different input profile and gave a margin of about $4.17892\times10^{-9}$. The table reports the [updated replay](certificate_221448502_buffered/replay.txt). Both archives remain available.
 
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
@@ -61,9 +65,11 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448497 | $3.972423978511479629909965\times10^{-9}\ \pm 9.00\times10^{-34}$ |
 | 0.221448498 | $4.5372230019739813063919709\times10^{-8}\ \pm 8.48\times10^{-34}$ |
 | 0.221448500 | $4.3660858648640997489042476\times10^{-8}\ \pm 5.37\times10^{-34}$ |
-| 0.221448502 | $4.178921361089790955336614\times10^{-9}\ \pm 5.67\times10^{-34}$ |
+| 0.221448502 | $4.2669795217762340664074308\times10^{-8}\ \pm 5.96\times10^{-34}$ |
 | 0.221448503 | $1.310245889894026573608998\times10^{-9}\ \pm 5.58\times10^{-34}$ |
 | 0.221448504 | $2.570450182841065324374189\times10^{-9}\ \pm 7.71\times10^{-34}$ |
+| 0.221448505 | $1.1637600337896977100899653\times10^{-8}\ \pm 7.60\times10^{-34}$ |
+| 0.221448506 | $1.294630221904395971460060\times10^{-9}\ \pm 9.18\times10^{-34}$ |
 
 The [earlier run at 0.221448500](certificate_2214485/replay.txt) used a different wave and gave a margin of about $1.16344\times10^{-8}$. The table above uses the [new run](certificate_221448500/replay.txt). Both archives remain available.
 
@@ -86,7 +92,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.221448504$, the upper endpoint for $S(q)$ is $0.00888269967309303527032354282414575$. The chosen exponent is $0.00888269967310$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448506$, the upper endpoint for $S(q)$ is $0.00888286053381788628587519711511361$. The chosen exponent is $0.00888286053382$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

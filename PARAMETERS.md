@@ -22,15 +22,9 @@ The [spin calculation](https://github.com/frostlinex/depolarizing-capacity-thres
 
 For the seven points from 0.221448470 through 0.221448487 we kept the three-use seed and height grid. We varied the sender profile together with the wave, exponent and lift. In the later searches we recomputed the active receiver constraints during optimization. The search scores play no role in verification. At 0.221448487 the [replay](certificate_221448487/replay.txt) covered 5,892,274 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
-At 0.221448488 we removed the constraints fixing all three column values at one contour height during the search. We continued to check the entire contour in the verifier. The three-use seed and height grid are unchanged. At 0.221448488 the [replay](certificate_221448488/replay.txt) covered 5,892,724 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+From 0.221448488 through 0.221448502 we retained the three-use seed, the spin sector and the grid of 262,144 cells. We first freed the three column values at the estimated minimum of the contour decay. In subsequent searches we constrained only the first-order change of the decay at that location, updating the location after each accepted step. Finally we compared proposals at a common target noise, which exposed parameter sets that performed poorly away from the noise used to generate them.
 
-For the new profile and wave we constrained the first-order change of the contour decay at its estimated minimum. The full interval calculation checks the resulting integer inputs over every height cell. At 0.221448489 the [replay](certificate_221448489/replay.txt) covered 5,897,414 contour intervals including shared endpoints. The calculations use the same underlying interval library.
-
-At 0.221448494 we continued the constrained wave and profile optimization for one more round. We evaluated the exponent, receiver costs and lift at the final physical noise using the same seed and grid. At 0.221448494 the [replay](certificate_221448494/replay.txt) covered 5,897,917 contour intervals including shared endpoints. The calculations use the same underlying interval library.
-
-At 0.221448497 we continued the search using a single first-order contour constraint. We kept the same seed and grid and recomputed both numerical comparisons at the target noise. At 0.221448497 the [replay](certificate_221448497/replay.txt) covered 5,898,870 contour intervals including shared endpoints. The calculations use the same underlying interval library.
-
-At 0.221448500 we ranked proposals at a common target noise and reduced the optimization step size. The final interval checks cover the whole grid with the three-use seed unchanged. At 0.221448500 the [replay](certificate_2214485/replay.txt) covered 5,898,969 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+At 0.221448498 and 0.221448502 the integer wave and sender profile are identical. The exponents and the lifts were recomputed separately. The [first replay](certificate_221448498/replay.txt) clears the extra buffer and the [second replay](certificate_221448502/replay.txt) clears the strict positivity test. The [intermediate point](certificate_2214485/replay.txt) uses a different wave and profile. Each log records the complete coverage of the height grid including shared endpoints. The five-segment runs use the same interval library. External mathematical review remains open.
 
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
@@ -61,7 +55,9 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448489 | $6.1396235149284078615486458\times10^{-8}\ \pm 8.09\times10^{-34}$ |
 | 0.221448494 | $1.0901410481831740234296230\times10^{-8}\ \pm 7.60\times10^{-34}$ |
 | 0.221448497 | $3.972423978511479629909965\times10^{-9}\ \pm 9.00\times10^{-34}$ |
+| 0.221448498 | $4.5372230019739813063919709\times10^{-8}\ \pm 8.48\times10^{-34}$ |
 | 0.221448500 | $1.1634353098317931537881007\times10^{-8}\ \pm 4.65\times10^{-34}$ |
+| 0.221448502 | $4.178921361089790955336614\times10^{-9}\ \pm 5.67\times10^{-34}$ |
 
 At 0.221448465 both the initial calculation and the [full replay](certificate_221448465/replay.txt) used four segments. The replay covered 5,889,082 contour intervals including shared endpoints. We also recomputed the harmonic comparison using the stored integer tables at 176 bits. The numerical checks share the same underlying interval library.
 
@@ -82,7 +78,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.221448500$, the upper endpoint for $S(q)$ is $0.00888237794340897359056654812735018$. The chosen exponent is $0.00888237794341$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448502$, the upper endpoint for $S(q)$ is $0.00888253880962344646998614581767307$. The chosen exponent is $0.00888253880963$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

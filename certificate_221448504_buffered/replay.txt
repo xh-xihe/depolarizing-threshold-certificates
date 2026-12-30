@@ -1,0 +1,10 @@
+p .221448504 s 0.00888269967310 S interval ['0.00888269967309303527032354282414574', '0.00888269967309303527032354282414575'] lower slack 0.00000000000000696472967645717585425
+cells 0 52428 contour intervals including shared endpoints 1225021
+cells 52428 104857 contour intervals including shared endpoints 1483933
+cells 104857 157286 contour intervals including shared endpoints 1963413
+cells 157286 209715 contour intervals including shared endpoints 1025534
+cells 209715 262144 contour intervals including shared endpoints 204449
+harmonic cost [0.047046011671794220 +/- 5.88e-20] uniform shift [2.863293716e-13 +/- 4.45e-23]
+budget [0.04704605889122542750541695013686971 +/- 3.53e-36] cost [0.0470460116723668786843891773 +/- 3.95e-29] strict margin [4.7218858548821027772797425e-8 +/- 8.81e-34]
+PASS: both numerical conditions at p = .221448504 elapsed 340.2
+Assumes the analytic implications of Osman. No finite rate, block length or global optimum.

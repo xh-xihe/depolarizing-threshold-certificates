@@ -2,7 +2,7 @@
 
 **Preliminary results. Independent mathematical review is pending.**
 
-The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448506**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448502**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
+The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448508**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448504**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
 An explicit [92-qubit input](pairs/EXTENSION.md) gives **positive coherent information at 0.19809808** without the analytic transfer. The verified interval is $[6859,16374]\times 10^{-15}$ bits per block. This provides a separate, finite-block lower bound.
 
@@ -12,13 +12,14 @@ Separately, we give a [local stability argument for repetition codes](repetition
 
 Following [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ denotes the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The verifiers call this total $p$.
 
-Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/2421e318e07b27656a15a392019d72b3487f61fc), the largest verified noise parameter increases by **0.000000002**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000373773037957**. These differences measure noise tolerance. They give no communication rate.
+Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/b88429e5f45588c7e52988b3c85a65ef9a7cec24), the largest verified noise parameter increases by **0.000000002**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000375773037957**. These differences measure noise tolerance. They give no communication rate.
 
 | Total error $q$ and replay log | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin $\Delta$, rounded |
 |---|---:|---:|---:|---:|
+| [0.221448508](certificate_221448508/replay.txt) | 0.00888302139180 | 262,144 | $1.854\times10^{-15}$ | $5.90864\times10^{-9}$ |
 | [0.221448506](certificate_221448506/replay.txt) | 0.00888286053382 | 262,144 | $2.113\times10^{-15}$ | $1.29463\times10^{-9}$ |
 | [0.221448505](certificate_221448505/replay.txt) | 0.00888278010380 | 262,144 | $1.456\times10^{-15}$ | $1.16376\times10^{-8}$ |
-| [0.221448504](certificate_221448504/replay.txt) | 0.00888269967310 | 262,144 | $6.964\times10^{-15}$ | $2.57045\times10^{-9}$ |
+| [0.221448504](certificate_221448504_buffered/replay.txt) | 0.00888269967310 | 262,144 | $6.964\times10^{-15}$ | $4.72189\times10^{-8}$ |
 | [0.221448503](certificate_221448503/replay.txt) | 0.00888261924171 | 262,144 | $8.657\times10^{-15}$ | $1.31025\times10^{-9}$ |
 | [0.221448502](certificate_221448502_buffered/replay.txt) | 0.00888253880963 | 262,144 | $6.553\times10^{-15}$ | $4.26698\times10^{-8}$ |
 | [0.221448500](certificate_221448500/replay.txt) | 0.00888237794341 | 262,144 | $1.026\times10^{-15}$ | $4.36609\times10^{-8}$ |
@@ -41,9 +42,9 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 | [0.2214483881](certificate_2214483881/replay.txt) | 0.00887337310112 | 262,144 | $2.99\times10^{-15}$ | $1.30519\times10^{-8}$ |
 | [0.221448372051](certificate_221448372051/replay.txt) | 0.0088720808963 | 131,072 | $7.04\times10^{-14}$ | $4.14293\times10^{-8}$ |
 
-[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.221448502 one may take $\epsilon=10^{-8}$. The margin at 0.221448506 is specific to the selected inputs.
+[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.221448504 one may take $\epsilon=10^{-8}$. The margin at 0.221448508 is specific to the selected inputs.
 
-**What changed.** The three new checks at 0.221448502, 0.221448505 and 0.221448506 use the same revised wave and sender profile. We kept the three-use seed, varied the wave and profile together, then recomputed the exponent and harmonic lift at each noise level. The table shows the larger verified margin at 0.221448502. The [full replay](certificate_221448506/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
+**What changed.** For 0.221448504 and 0.221448508 we continued the joint optimization of the column coefficients and the sender profile. We retained the same three-use seed. The two checks use a common wave and profile, with separate exponents and harmonic lifts. The table shows the larger verified margin at 0.221448504. The [full replay](certificate_221448508/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
 
 **What needs review.** The listed noise levels lie outside the narrow interval in the original argument. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. The replay reuses the upstream interval library. No practical block length, global optimum or priority claim follows.
 
@@ -75,7 +76,7 @@ Use Python 3.12 from the repository root. The first command uses only the standa
 ~~~sh
 python -B check_inputs.py
 python -m pip install -r requirements.txt
-python -B -u certificate_221448506/verify_release.py 5
+python -B -u certificate_221448508/verify_release.py 5
 python -B -u repetition/verify_local.py
 ~~~
 

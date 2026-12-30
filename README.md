@@ -4,7 +4,7 @@
 
 The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448506**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448502**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
-An explicit [88-qubit input](pairs/CONTINUATION.md) gives **positive coherent information at 0.19805715** without the analytic transfer. The verified interval is $[9144,18324]\times 10^{-15}$ bits per block. This provides a separate, finite-block lower bound.
+An explicit [92-qubit input](pairs/EXTENSION.md) gives **positive coherent information at 0.19809808** without the analytic transfer. The verified interval is $[6859,16374]\times 10^{-15}$ bits per block. This provides a separate, finite-block lower bound.
 
 Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
 
@@ -49,11 +49,11 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 
 ## 2. Repetition codes and finite-block searches
 
-The [pair-code study](pairs/README.md) starts at 66 physical uses. A [refined calculation](pairs/REFINED.md) includes a phase-only control at 78 qubits. The [latest verification](pairs/CONTINUATION.md) checks three real inputs at 84, 86 and 88 qubits. For the 88-qubit result, use Python 3.12 with NumPy and python-flint.
+The [pair-code study](pairs/README.md) starts at 66 physical uses. A [refined calculation](pairs/REFINED.md) includes a phase-only control at 78 qubits. The [latest verification](pairs/EXTENSION.md) checks two real inputs at 90 and 92 qubits. For the 92-qubit result, use Python 3.12 with NumPy and python-flint.
 
 ~~~sh
 python -m pip install numpy python-flint==0.9.0
-python -B pairs/continuation.py --qubits 88 --workers 2
+python -B pairs/extension.py --qubits 92 --workers 2
 ~~~
 
 The earlier 84-qubit result at 0.19786459 can still be checked using only the standard library.

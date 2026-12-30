@@ -31,7 +31,7 @@ from pathlib import Path
 V=1<<80
 
 def kernel(m,p,u):
-    assert 1<=m<=40 and len(u)==m+1 and all(type(t)==int for t in u)
+    assert 1<=m<=42 and len(u)==m+1 and all(type(t)==int for t in u)
     assert type(p)==int and 0<p<25000000
     a=300000000-2*p;b=2*p
     g=gcd(a,b);a//=g;b//=g
@@ -110,7 +110,7 @@ def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--rebuild',action='store_true',help='Use NumPy to propose spectra before checking them with integers.')
-    parser.add_argument('--pairs',type=int,default=40,choices=range(33,41))
+    parser.add_argument('--pairs',type=int,default=42,choices=range(33,43))
     a=parser.parse_args()
     here=Path(__file__).resolve().parent
     q=json.loads((here/'inputs.json').read_bytes())[str(a.pairs)]
@@ -120,8 +120,8 @@ def main():
         if a.rebuild:
             proof=propose(u,p)
         else:
-            if a.pairs!=40:parser.error('For shorter codes, pass --rebuild and install NumPy.')
-            proof=json.loads(gzip.decompress((here/('pair40_'+str(p)+'.gz')).read_bytes()))
+            if a.pairs<40:parser.error('For shorter codes, pass --rebuild and install NumPy.')
+            proof=json.loads(gzip.decompress((here/('pair'+str(a.pairs)+'_'+str(p)+'.gz')).read_bytes()))
         result=replay(u,p,sign,proof)
         print(json.dumps(result),flush=True)
 

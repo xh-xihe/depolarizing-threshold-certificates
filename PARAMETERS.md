@@ -1,12 +1,12 @@
 # What must be checked when changing the parameters
 
-The six experiments are pointwise. Each uses one rational value $q$ and one exponent $s$. We use the unassisted qubit channel
+The experiments are pointwise. Each uses one rational value $q$ and one exponent $s$. We use the unassisted qubit channel
 
 $$
 \mathcal D_q(\rho)=(1-q)\rho+\frac q3(X\rho X+Y\rho Y+Z\rho Z).
 $$
 
-The analytic reference is [Luqman Osman, commit 1f215b5a](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3). That work analyzes a fixed exponent in a small interval around its own crossing. Our six values are outside that interval. We evaluate the numerical hypotheses directly at the new points. We do not use the old root bracket or extrapolate an angle derivative.
+The analytic reference is [Luqman Osman, commit 1f215b5a](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3). That work analyzes a fixed exponent in a small interval around its own crossing. Our values are outside that interval. We evaluate the numerical hypotheses directly at the new points. We do not use the old root bracket or extrapolate an angle derivative.
 
 ## 1. Base experiment and harmonic comparison
 
@@ -20,6 +20,8 @@ $$
 
 The [spin calculation](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/04_spins.md) uses $b_*=\log 2+B_*$. Substituting this identity explains the $\log 2$ term when comparing the displayed expression with Eq. (5).
 
+For the seven points from 0.221448470 through 0.221448487 we kept the three-use seed and height grid. We varied the sender profile together with the wave, exponent and lift. In the later searches we recomputed the active receiver constraints during optimization. The search scores play no role in verification. At 0.221448487 the [replay](certificate_221448487/replay.txt) covered 5,892,274 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
 At 0.221448450 we kept the three-use seed, integer sender profile and height grid of 0.221448405. We estimated the effect of each coefficient on the cost after several steps of the nonnegative lift solver, including the effects on neighboring heights. We constrained the values of the three complex columns at a limiting left-boundary height during each local update. We then rescored candidate waves on a finer grid and rounded the coefficients to integers. The search objective does not enter the verification.
@@ -28,7 +30,7 @@ The earlier runs at 0.221448400 and 0.221448405 use the same wave as each other,
 
 The supplied verifier calls the original interval routines with the new inputs. It recomputes moment bounds, receiver costs, poles, the contour estimates and the harmonic extension. Adjacent segments share an endpoint. At a shared node it uses a componentwise maximum of the two upper bounds. The new grid size changes the height step, Fourier weights, curvature corrections and tail checks. The cost includes twice the uniform upward shift, including when that shift is nonzero.
 
-The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequality (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires $\Delta>0$ and then a fixed $\epsilon>0$ with $4\epsilon<\Delta$. For all six certificates here, $\epsilon=10^{-9}$ satisfies this last inequality. The reference logs give the following interval enclosures.
+The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequality (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) requires $\Delta>0$ and then a fixed $\epsilon>0$ with $4\epsilon<\Delta$. The common choice $\epsilon=10^{-10}$ satisfies the strict inequality at every listed point. The reference logs give the following interval enclosures.
 
 | $q$ | Enclosed margin |
 |---|---|
@@ -38,6 +40,13 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448405 | $7.899675985429985345317564\times10^{-9}\ \pm 6.61\times10^{-34}$ |
 | 0.221448450 | $4.2582432525944349279216918\times10^{-8}\ \pm 5.00\times10^{-34}$ |
 | 0.221448465 | $5.5358082724011800170439549\times10^{-8}\ \pm 7.46\times10^{-34}$ |
+| 0.221448470 | $7.3320734800219015206519830\times10^{-8}\ \pm 9.17\times10^{-34}$ |
+| 0.221448476 | $2.1339796540445043319793283\times10^{-8}\ \pm 7.95\times10^{-34}$ |
+| 0.221448477 | $1.0982183458805624370407357\times10^{-8}\ \pm 5.40\times10^{-34}$ |
+| 0.221448479 | $4.451961987717072458561693\times10^{-9}\ \pm 3.92\times10^{-34}$ |
+| 0.221448480 | $4.0232817263145468142418836\times10^{-8}\ \pm 5.13\times10^{-34}$ |
+| 0.221448481 | $4.180918002098990118533169\times10^{-9}\ \pm 7.68\times10^{-34}$ |
+| 0.221448487 | $5.23414770972019819574472\times10^{-10}\ \pm 4.62\times10^{-34}$ |
 
 At 0.221448465 both the initial calculation and the [full replay](certificate_221448465/replay.txt) used four segments. The replay covered 5,889,082 contour intervals including shared endpoints. We also recomputed the harmonic comparison using the stored integer tables at 176 bits. The numerical checks share the same underlying interval library.
 
@@ -58,7 +67,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.221448465$, the upper endpoint for $S(q)$ is $0.00887956234017358878234740017839507$. The chosen exponent is $0.00887956234018$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448487$, the upper endpoint for $S(q)$ is $0.00888133224609824486559924482547380$. The chosen exponent is $0.00888133224610$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

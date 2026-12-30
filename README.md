@@ -4,6 +4,8 @@
 
 The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448488**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448480**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
+An explicit [80-qubit input](pairs/README.md) gives **positive coherent information at 0.19777186** without the analytic transfer. The verified interval is $[4.4206,7.6007]\times10^{-9}$ bits per block. This provides a separate, finite-block lower bound.
+
 Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
 
 ## 1. Numerical certificates
@@ -36,6 +38,12 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 **What needs review.** The new point lies outside the original narrow interval. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. The replay reuses the upstream interval library. No practical block length, global optimum or priority claim follows.
 
 ## 2. Repetition codes and finite-block searches
+
+The [pair-code study](pairs/README.md) covers 66 through 80 physical uses in steps of two. The input is a superposition of strings of repeated pairs with signed amplitudes determined by their weight. The integer verifier reconstructs all symmetry sectors and checks both signs for the same 80-qubit input. Run it from the root with Python 3.12 and the standard library.
+
+~~~sh
+python -I -S -B pairs/verify.py
+~~~
 
 For each integer $2\le n\le64$, consider the equal mixture of the two constant bit strings. At its **own** coherent-information zero we obtain a strict local maximum up to independent physical qubit rotations. We give a symmetry reduction, a separate argument allowing rank increases, and interval checks for the resulting formulas. No neighborhood radius is claimed. At $q=0.221449$ the same input is a saddle if its logical state is allowed to vary. These are local statements about the specified input.
 

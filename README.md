@@ -2,7 +2,7 @@
 
 **Preliminary results. Independent mathematical review is pending.**
 
-The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448450**. At this point the harmonic margin also exceeds the original program's extra threshold of $4\times10^{-8}$. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at this noise level.
+The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448465**. At this point the harmonic margin also exceeds the original program's extra threshold of $4\times10^{-8}$. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at this noise level.
 
 Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
 
@@ -10,19 +10,20 @@ Separately, we give a [local stability argument for repetition codes](repetition
 
 Following [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ denotes the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The verifiers call this total $p$.
 
-Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/04df518b2838cd6fcb7f0181ab2caa76348ac723), the largest verified noise parameter increases by **0.000000045**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000317773037957**. These differences measure noise tolerance. They give no communication rate.
+Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/9aafec6432e402f37eb264499560ec1d10b23557), the largest verified noise parameter increases by **0.000000015**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000332773037957**. These differences measure noise tolerance. They give no communication rate.
 
 | Total error $q$ and replay log | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin $\Delta$, rounded |
 |---|---:|---:|---:|---:|
+| [0.221448465](certificate_221448465/replay.txt) | 0.00887956234018 | 262,144 | $6.41\times10^{-15}$ | $5.53581\times10^{-8}$ |
 | [0.221448450](certificate_22144845/replay.txt) | 0.00887835539554 | 262,144 | $8.35\times10^{-15}$ | $4.25824\times10^{-8}$ |
 | [0.221448405](certificate_221448405/replay.txt) | 0.00887473363368 | 262,144 | $5.41\times10^{-15}$ | $7.89968\times10^{-9}$ |
 | [0.221448400](certificate_2214484/replay.txt) | 0.00887433112973 | 262,144 | $8.78\times10^{-15}$ | $6.09774\times10^{-8}$ |
 | [0.2214483881](certificate_2214483881/replay.txt) | 0.00887337310112 | 262,144 | $2.99\times10^{-15}$ | $1.30519\times10^{-8}$ |
 | [0.221448372051](certificate_221448372051/replay.txt) | 0.0088720808963 | 131,072 | $7.04\times10^{-14}$ | $4.14293\times10^{-8}$ |
 
-[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. All five certificates allow $\epsilon=10^{-9}$. The points at 0.221448450, 0.221448400 and 0.221448372051 also clear the original program's extra check $\Delta>4\times10^{-8}$. At 0.221448450 one may take $\epsilon=10^{-8}$.
+[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. All six certificates allow $\epsilon=10^{-9}$. The points at 0.221448465, 0.221448450, 0.221448400 and 0.221448372051 also clear the original program's extra check $\Delta>4\times10^{-8}$. At 0.221448465 one may take $\epsilon=10^{-8}$.
 
-**What changed.** The new point keeps the three-use seed, sender profile and height resolution of 0.221448405. We changed the exponent, the 335 wave coefficients and the lift. During the search we differentiated through a finite sequence of lift updates and constrained the wave at a tight point on the left boundary. The [full replay](certificate_22144845/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
+**What changed.** We kept the three-use seed, sender profile and height grid of 0.221448450. We varied the exponent, wave coefficients and lift. In the wave search we varied the step size, frequency weights and the number of lift updates used to estimate the gradient. The [full replay](certificate_221448465/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
 
 **What needs review.** The new point lies outside the original narrow interval. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. The replay reuses the upstream interval library. No practical block length, global optimum or priority claim follows.
 
@@ -36,12 +37,12 @@ For each integer $2\le n\le64$, consider the equal mixture of the two constant b
 
 ## Reproduction
 
-Use Python 3.12 from the repository root. The first command uses only the standard library. It verifies pinned inputs and recomputes all five angle inequalities. The remaining commands evaluate the latest harmonic comparison from raw inputs and run the independent repetition-code study.
+Use Python 3.12 from the repository root. The first command uses only the standard library. It verifies pinned inputs and recomputes all six angle inequalities. The remaining commands evaluate the latest harmonic comparison from raw inputs and run the independent repetition-code study.
 
 ~~~sh
 python -B check_inputs.py
 python -m pip install -r requirements.txt
-python -B -u certificate_22144845/verify_release.py 4
+python -B -u certificate_221448465/verify_release.py 4
 python -B -u repetition/verify_local.py
 ~~~
 

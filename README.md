@@ -4,7 +4,7 @@
 
 The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448504**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448500**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
-An explicit [84-qubit input](pairs/README.md) gives **positive coherent information at 0.19786459** without the analytic transfer. The verified interval is $[4.3649,7.6595]\times10^{-9}$ bits per block. This provides a separate, finite-block lower bound.
+An explicit [84-qubit input](pairs/REFINED.md) gives **positive coherent information at 0.19786988** without the analytic transfer. The verified interval is $[5.865,14.445]\times10^{-12}$ bits per block. This provides a separate, finite-block lower bound.
 
 Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
 
@@ -47,7 +47,14 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 
 ## 2. Repetition codes and finite-block searches
 
-The [pair-code study](pairs/README.md) covers 66 through 84 physical uses in steps of two. The input is a superposition of strings of repeated pairs with signed amplitudes determined by their weight. The integer verifier reconstructs all symmetry sectors and checks both signs for the same 84-qubit input. Run it from the root with Python 3.12 and the standard library.
+The [pair-code study](pairs/README.md) covers 66 through 84 physical uses in steps of two. A [refined calculation](pairs/REFINED.md) separates tighter entropy bounds from a change in real amplitudes. It also checks a phase-only control at 78 qubits. For the new 84-qubit result, use Python 3.12 with NumPy and python-flint.
+
+~~~sh
+python -m pip install numpy python-flint==0.9.0
+python -B pairs/refine.py --case real84
+~~~
+
+The earlier 84-qubit result at 0.19786459 can still be checked using only the standard library.
 
 ~~~sh
 python -I -S -B pairs/verify.py

@@ -30,6 +30,8 @@ At 0.221448494 we continued the constrained wave and profile optimization for on
 
 At 0.221448497 we continued the search using a single first-order contour constraint. We kept the same seed and grid and recomputed both numerical comparisons at the target noise. At 0.221448497 the [replay](certificate_221448497/replay.txt) covered 5,898,870 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
+At 0.221448500 we ranked proposals at a common target noise and reduced the optimization step size. The final interval checks cover the whole grid with the three-use seed unchanged. At 0.221448500 the [replay](certificate_2214485/replay.txt) covered 5,898,969 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
 At 0.221448450 we kept the three-use seed, integer sender profile and height grid of 0.221448405. We estimated the effect of each coefficient on the cost after several steps of the nonnegative lift solver, including the effects on neighboring heights. We constrained the values of the three complex columns at a limiting left-boundary height during each local update. We then rescored candidate waves on a finer grid and rounded the coefficients to integers. The search objective does not enter the verification.
@@ -59,6 +61,7 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448489 | $6.1396235149284078615486458\times10^{-8}\ \pm 8.09\times10^{-34}$ |
 | 0.221448494 | $1.0901410481831740234296230\times10^{-8}\ \pm 7.60\times10^{-34}$ |
 | 0.221448497 | $3.972423978511479629909965\times10^{-9}\ \pm 9.00\times10^{-34}$ |
+| 0.221448500 | $1.1634353098317931537881007\times10^{-8}\ \pm 4.65\times10^{-34}$ |
 
 At 0.221448465 both the initial calculation and the [full replay](certificate_221448465/replay.txt) used four segments. The replay covered 5,889,082 contour intervals including shared endpoints. We also recomputed the harmonic comparison using the stored integer tables at 176 bits. The numerical checks share the same underlying interval library.
 
@@ -79,7 +82,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.221448497$, the upper endpoint for $S(q)$ is $0.00888213663894028657241195337243066$. The chosen exponent is $0.00888213663895$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.221448500$, the upper endpoint for $S(q)$ is $0.00888237794340897359056654812735018$. The chosen exponent is $0.00888237794341$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

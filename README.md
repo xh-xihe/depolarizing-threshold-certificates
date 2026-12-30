@@ -2,7 +2,7 @@
 
 **Preliminary results. Independent mathematical review is pending.**
 
-The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448494**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448489**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
+The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.221448497**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.221448489**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
 An explicit [80-qubit input](pairs/README.md) gives **positive coherent information at 0.19777186** without the analytic transfer. The verified interval is $[4.4206,7.6007]\times10^{-9}$ bits per block. This provides a separate, finite-block lower bound.
 
@@ -12,10 +12,11 @@ Separately, we give a [local stability argument for repetition codes](repetition
 
 Following [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ denotes the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The verifiers call this total $p$.
 
-Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/e6f3a13f4a2032d41994f37722e3b23685b25c48), the largest verified noise parameter increases by **0.000000005**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000361773037957**. These differences measure noise tolerance. They give no communication rate.
+Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/086e5f0568459096a1292a275cd691280fc83c46), the largest verified noise parameter increases by **0.000000003**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000364773037957**. These differences measure noise tolerance. They give no communication rate.
 
 | Total error $q$ and replay log | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin $\Delta$, rounded |
 |---|---:|---:|---:|---:|
+| [0.221448497](certificate_221448497/replay.txt) | 0.00888213663895 | 262,144 | $9.713\times10^{-15}$ | $3.97242\times10^{-9}$ |
 | [0.221448494](certificate_221448494/replay.txt) | 0.00888189532830 | 262,144 | $5.212\times10^{-15}$ | $1.09014\times10^{-8}$ |
 | [0.221448489](certificate_221448489/replay.txt) | 0.00888149313016 | 262,144 | $1.968\times10^{-15}$ | $6.13962\times10^{-8}$ |
 | [0.221448488](certificate_221448488/replay.txt) | 0.00888141268848 | 262,144 | $8.623\times10^{-15}$ | $9.42510\times10^{-9}$ |
@@ -33,9 +34,9 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 | [0.2214483881](certificate_2214483881/replay.txt) | 0.00887337310112 | 262,144 | $2.99\times10^{-15}$ | $1.30519\times10^{-8}$ |
 | [0.221448372051](certificate_221448372051/replay.txt) | 0.0088720808963 | 131,072 | $7.04\times10^{-14}$ | $4.14293\times10^{-8}$ |
 
-[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.221448489 one may take $\epsilon=10^{-8}$. The margin at 0.221448494 is specific to the selected inputs.
+[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.221448489 one may take $\epsilon=10^{-8}$. The margin at 0.221448497 is specific to the selected inputs.
 
-**What changed.** At 0.221448494 we continued the constrained wave and profile optimization for one more round. We evaluated the exponent, receiver costs and lift at the final physical noise using the same seed and grid. The [full replay](certificate_221448494/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
+**What changed.** At 0.221448497 we continued the search using a single first-order contour constraint. We kept the same seed and grid and recomputed both numerical comparisons at the target noise. The [full replay](certificate_221448497/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
 
 **What needs review.** The new point lies outside the original narrow interval. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. The replay reuses the upstream interval library. No practical block length, global optimum or priority claim follows.
 
@@ -60,7 +61,7 @@ Use Python 3.12 from the repository root. The first command uses only the standa
 ~~~sh
 python -B check_inputs.py
 python -m pip install -r requirements.txt
-python -B -u certificate_221448494/verify_release.py 5
+python -B -u certificate_221448497/verify_release.py 5
 python -B -u repetition/verify_local.py
 ~~~
 

@@ -1,6 +1,6 @@
 # Positive coherent information for 84 physical qubits
 
-**Update.** The [latest inputs](EXTENSION.md) reach **0.19809808** at 92 qubits. The [earlier extension](CONTINUATION.md) covers 84, 86 and 88 qubits. The [refined calculation](REFINED.md) covers a 78-qubit phase comparison and two earlier 84-qubit vectors. The original standard-library check follows below.
+**Update.** The [latest inputs](SHIFTED.md) reach **0.19824525** at 98 qubits. The [earlier vectors](EXTENSION.md) cover 90 and 92 qubits. The [first extension](CONTINUATION.md) covers 84, 86 and 88 qubits. The [refined calculation](REFINED.md) covers a 78-qubit phase comparison and two earlier 84-qubit vectors. The original standard-library check follows below.
 
 For the input on 42 pairs, the coherent information of the **entire block** lies in $[4.3649,7.6595]\times10^{-9}$ bits at total Pauli error $p=0.19786459$. This gives more than $5.1963\times10^{-11}$ bits per use. At $p=0.19787187$ the same input gives $[-7.6549,-4.3602]\times10^{-9}$ bits. The negative sign places no restriction on other inputs. Both calculations use all 484 output sectors. This finite result is independent of the frequency argument used elsewhere in this repository.
 

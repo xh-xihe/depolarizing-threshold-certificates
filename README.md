@@ -4,6 +4,8 @@
 
 The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.2214485157**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.2214485116**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
+A [mod-three Dicke input](dicke/README.md) gives positive coherent information at **0.20038 with 148 physical qubits**. These finite calculations use the family of [Henry](https://zenodo.org/records/24990550) and [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). They are independent of the analytic transfer and do not establish an unrestricted record.
+
 An explicit [148-qubit input](pairs/TRANSFER148.md) gives **positive coherent information at 0.19988825** without the analytic transfer. The verified interval is $[36320,54027]\times 10^{-15}$ bits per block. This provides a separate, finite-block lower bound.
 
 Separately, we give a [local stability argument for repetition codes](repetition/PROOF.md). This addresses why a search near a particular code can stall. It does not enter the positive-capacity argument.
@@ -97,6 +99,7 @@ python -B check_inputs.py
 python -m pip install -r requirements.txt
 python -B -u certificate_2214485157/verify_release.py 5
 python -B -u repetition/verify_local.py
+python -B dicke/verify.py
 ~~~
 
 For each older point, run verify_release.py in its certificate directory. Use four workers for the 262,144-cell grids or two for the 131,072-cell grid. The finite sample replay has separate [NumPy and SciPy instructions](finite_codes/README.md).

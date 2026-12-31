@@ -2,7 +2,7 @@
 
 **Preliminary results. Independent mathematical review is pending.**
 
-The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.2214485159**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.2214485116**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
+The largest total Pauli error for which we have verified both numerical conditions of [Luqman Osman's construction](https://github.com/frostlinex/depolarizing-capacity-threshold/tree/1f215b5a357d19c1b82c0fe4049b79fc51e15db3) is **0.2214485160**. The highest point that also clears the original program's extra margin $\Delta>4\times10^{-8}$ is **0.2214485116**. If the analytic implications apply at these parameters, the unassisted quantum capacity is positive at all the listed noise levels.
 
 A [mod-three Dicke input](dicke/README.md) gives positive coherent information at **0.20038 with 148 physical qubits**. A 180-qubit input gives a positive value at **0.2005**. These finite calculations use the family of [Henry](https://zenodo.org/records/24990550) and [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). They are independent of the analytic transfer and do not establish an unrestricted record.
 
@@ -14,10 +14,11 @@ Separately, we give a [local stability argument for repetition codes](repetition
 
 Following [Open Quantum Problems C11](https://openquantumproblems.com/p/C11), $q$ denotes the total probability of a nonidentity Pauli error. Each of $X,Y,Z$ occurs with probability $q/3$. The verifiers call this total $p$.
 
-Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/a60bfb5fcf52c62daa8201172574d4fce489a2fc), the largest verified noise parameter increases by **0.0000000002**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000383673037957**. These differences measure noise tolerance. They give no communication rate.
+Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-threshold-certificates/tree/df691729a90142c7fd793282b6118b5bcc245893), the largest verified noise parameter increases by **0.0000000001**. The difference from [Osman's announced point](https://github.com/jpbruneton/open_quantum_problems/issues/231) is **0.000000383773037957**. These differences measure noise tolerance. They give no communication rate.
 
 | Total error $q$ and replay log | Exponent $s$ | Height cells | Lower bound on $s-S(q)$ | Harmonic margin $\Delta$, rounded |
 |---|---:|---:|---:|---:|
+| [0.2214485160](certificate_2214485160/replay.txt) | 0.00888366479628 | 262,144 | $3.806\times10^{-15}$ | $6.08188\times10^{-10}$ |
 | [0.2214485159](certificate_2214485159/replay.txt) | 0.00888365675400 | 262,144 | $8.805\times10^{-15}$ | $7.72905\times10^{-10}$ |
 | [0.2214485157](certificate_2214485157/replay.txt) | 0.00888364066941 | 262,144 | $9.384\times10^{-15}$ | $4.25402\times10^{-10}$ |
 | [0.2214485155](certificate_2214485155/replay.txt) | 0.00888362458479 | 262,144 | $7.402\times10^{-15}$ | $2.45626\times10^{-9}$ |
@@ -64,9 +65,9 @@ Compared with [our previous revision](https://github.com/xh-xihe/depolarizing-th
 | [0.2214483881](certificate_2214483881/replay.txt) | 0.00887337310112 | 262,144 | $2.99\times10^{-15}$ | $1.30519\times10^{-8}$ |
 | [0.221448372051](certificate_221448372051/replay.txt) | 0.0088720808963 | 131,072 | $7.04\times10^{-14}$ | $4.14293\times10^{-8}$ |
 
-[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.2214485116 one may take $\epsilon=10^{-8}$. The margin at 0.2214485159 is specific to the selected inputs.
+[Equation (5)](https://github.com/frostlinex/depolarizing-capacity-threshold/blob/1f215b5a357d19c1b82c0fe4049b79fc51e15db3/proof/03_frequency.md) uses a strictly positive $\Delta$ followed by $0<4\epsilon<\Delta$. A common choice for the listed points is $\epsilon=10^{-10}$. At 0.2214485116 one may take $\epsilon=10^{-8}$. The margin at 0.2214485160 is specific to the selected inputs.
 
-**What changed.** At 0.2214485159 we updated the profile and column coefficients using the same three-use seed. We recomputed the exponent and harmonic lift, then verified the point from the raw inputs. This point clears the strict margin for the stated epsilon. The larger optional margin remains verified at 0.2214485116. The [full replay](certificate_2214485159/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
+**What changed.** At 0.2214485160 we updated the profile and column coefficients using the same three-use seed. We recomputed the exponent and harmonic lift, then verified the point from the raw inputs. This point clears the strict margin for the stated epsilon. The larger optional margin remains verified at 0.2214485116. The [full replay](certificate_2214485160/verify_release.py) starts from the saved integer inputs. See [parameters and assumptions](PARAMETERS.md).
 
 **What needs review.** The listed noise levels lie outside the narrow interval in the original argument. The frequency argument, analytic column estimates and transfer to finite blocks require review under the substitutions. The replay reuses the upstream interval library. No practical block length, global optimum or priority claim follows.
 
@@ -98,7 +99,7 @@ Use Python 3.12 from the repository root. The first command uses only the standa
 ~~~sh
 python -B check_inputs.py
 python -m pip install -r requirements.txt
-python -B -u certificate_2214485159/verify_release.py 5
+python -B -u certificate_2214485160/verify_release.py 5
 python -B -u repetition/verify_local.py
 python -B dicke/verify.py
 ~~~

@@ -42,6 +42,8 @@ We varied the width and spacing of the localized changes to the sender profile a
 
 We resumed from the 0.2214485107 profile and column coefficients. We fitted both together using localized odd perturbations and Fourier modes, then rounded each candidate before screening. We kept the three-use seed fixed. The checks at 0.2214485079 and 0.2214485117 use the same wave and profile, with separate exponents and harmonic lifts. Only the former clears the original extra margin. At 0.2214485117 the [replay](certificate_2214485117/replay.txt) covered 5,903,425 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
+We started from the 0.2214485117 coefficients. We optimized the profile and wave together using localized odd functions and Fourier modes, varying the scale of the perturbations and the smoothing in the search. We kept the three-use seed fixed. The checks at 0.2214485085 and 0.2214485123 use the same wave and profile, with separate exponents and harmonic lifts. Only the former clears the original extra margin. At 0.2214485123 the [replay](certificate_2214485123/replay.txt) covered 5,903,624 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
 At 0.221448450 we kept the three-use seed, integer sender profile and height grid of 0.221448405. We estimated the effect of each coefficient on the cost after several steps of the nonnegative lift solver, including the effects on neighboring heights. We constrained the values of the three complex columns at a limiting left-boundary height during each local update. We then rescored candidate waves on a finer grid and rounded the coefficients to integers. The search objective does not enter the verification.
@@ -81,8 +83,10 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.221448507 | $4.0965731864617322517620157\times10^{-8}\ \pm 7.12\times10^{-34}$ |
 | 0.2214485079 | $4.2005879019092930795739669\times10^{-8}\ \pm 7.34\times10^{-34}$ |
 | 0.221448508 | $5.908640096588823985819355\times10^{-9}\ \pm 5.91\times10^{-34}$ |
+| 0.2214485085 | $4.1306584917962978474764900\times10^{-8}\ \pm 6.92\times10^{-34}$ |
 | 0.2214485107 | $2.749201769119003489930517\times10^{-9}\ \pm 6.72\times10^{-34}$ |
 | 0.2214485117 | $2.780555413620297246502535\times10^{-9}\ \pm 6.61\times10^{-34}$ |
+| 0.2214485123 | $2.051876480739627397844073\times10^{-9}\ \pm 7.24\times10^{-34}$ |
 
 The [earlier run at 0.221448500](certificate_2214485/replay.txt) used a different wave and gave a margin of about $1.16344\times10^{-8}$. The table above uses the [new run](certificate_221448500/replay.txt). Both archives remain available.
 
@@ -105,7 +109,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.2214485117$, the upper endpoint for $S(q)$ is $0.00888331897182669138803968740198116$. The chosen exponent is $0.00888331897183$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.2214485123$, the upper endpoint for $S(q)$ is $0.00888336722716251591926305153246023$. The chosen exponent is $0.00888336722717$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 

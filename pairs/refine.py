@@ -148,7 +148,7 @@ def enclose(pair, tr, w, proposal):
     R, I = map(fmpz_mat, pair)
     W = diag(w)
     n = len(w)
-    require(n <= 120 and min(w)>0 and W*R == R.transpose()*W
+    require(n <= 126 and min(w)>0 and W*R == R.transpose()*W
             and W*I == -I.transpose()*W and sum(R[i,i] for i in range(n))==tr, "block")
     e, x, y = proposal
     require(len(e)==n and all(type(a) is int and 0 <= a <= S for a in e), "spectrum")
@@ -164,7 +164,7 @@ def enclose(pair, tr, w, proposal):
     a = upper(residual, tr*S*V)
     require(max(g,a)*10**6 < UNIT, "regenerate eigensystem")
     radius = (1+isqrt(n-1))*(a+2*g)
-    require(0 < radius < UNIT and 120*UNIT < 2**73, "error range")
+    require(0 < radius < UNIT and 126*UNIT < 2**73, "error range")
     terms = list(map(entropy_term,e))
     # l1 spectral error <= radius/UNIT. Jensen's inequality gives the
     # entropy allowance below, including eigenvalues at or near zero.
@@ -187,7 +187,7 @@ def one_flag(arg):
 
 def run(u, phases, p, mapper=map):
     m = len(u)-1
-    require(1 <= m <= 59 and all(type(z) is int for z in u), "amplitudes")
+    require(1 <= m <= 62 and all(type(z) is int for z in u), "amplitudes")
     require(len(phases)==m+1 and all(type(x) is type(y) is int for x,y in phases), "phase length")
     require(len({x*x+y*y for x,y in phases})==1 and any(phases[0]), "common modulus")
     require(type(p) is int and 0 < p < 25000000, "noise")

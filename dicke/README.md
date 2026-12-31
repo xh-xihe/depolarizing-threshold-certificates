@@ -18,8 +18,10 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 | 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
 | 180 | 51 | 172 | 126 | 0.2006 | [2450613283196, 2450615000679] |
 | 240 | 51 | 172 | 140 | 0.2011 | [1451282529375, 1451284340614] |
+| 240 | 51 | 172 | 140 | 0.2012 | [-925788053547, -925786242202] |
+| 240 | 53 | 170 | 140 | 0.2012 | [723200923514, 723202732648] |
 
-At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
+At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006 and at 240 uses and total error 0.2012. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 
 ## Reproduce
 
@@ -29,7 +31,7 @@ Use Python 3.12 with python-flint 0.9.0. From the repository root, run
 python -B dicke/verify.py
 ~~~
 
-To check both 180-qubit rows at 0.2006, run `python -B dicke/verify.py 180_20060000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
+To check both 240-qubit rows at 0.2012, run `python -B dicke/verify.py 240_20120000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
 $$
 10^9 u_k\exp[-(k-\mu)^2/(2\mu w^2)]
 $$

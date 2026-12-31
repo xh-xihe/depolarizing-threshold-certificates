@@ -4,7 +4,7 @@ These are finite evaluations of particular inputs. The channel applies each noni
 
 ## Attribution and scope
 
-The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/24990550) and the low-weight adjustments and integer rounding follow [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). Their repository already reports a positive example at 124 uses and total error 0.200 and one at 240 uses and 0.201. We used the same 124- and 240-qubit inputs and checked them at larger total errors. We chose the parameters for the 148- and 180-qubit cases. The 180-qubit input here uses mean parameter 49, width 1.74 and cutoff 126. The earlier 180-qubit example at 0.200 used 46, 1.76 and 110. We make no claim of priority for the family or optimality at any length. These checks do not use the analytic implication in the separate threshold study.
+The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/24990550) and the low-weight adjustments and integer rounding follow [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). Their repository already reports a positive example at 124 uses and total error 0.200 and one at 240 uses and 0.201. We used the same 124- and original 240-qubit inputs at higher noise. We selected the parameters of the additional rows. The earlier 180-qubit example at 0.200 used 46, 1.76 and 110. We make no claim of priority for the family or optimality at any length. These checks do not use the analytic implication in the separate threshold study.
 
 ## Results
 
@@ -16,9 +16,10 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 | 148 | 54 | 172 | 148 | 0.20039 | [-39054221178, -39052539863] |
 | 180 | 49 | 174 | 126 | 0.2005 | [5739088290672, 5739090009667] |
 | 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
+| 180 | 51 | 172 | 126 | 0.2006 | [2450613283196, 2450615000679] |
 | 240 | 51 | 172 | 140 | 0.2011 | [1451282529375, 1451284340614] |
 
-Rows of equal length use the same input. We report only a positive check at 240 uses. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
+At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 
 ## Reproduce
 
@@ -28,7 +29,7 @@ Use Python 3.12 with python-flint 0.9.0. From the repository root, run
 python -B dicke/verify.py
 ~~~
 
-To check the 240-qubit row alone, run `python -B dicke/verify.py 240_20110000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
+To check both 180-qubit rows at 0.2006, run `python -B dicke/verify.py 180_20060000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
 $$
 10^9 u_k\exp[-(k-\mu)^2/(2\mu w^2)]
 $$

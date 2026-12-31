@@ -12,6 +12,8 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 |---:|---:|---:|---:|---:|---:|
 | 148 | 54 | 172 | 148 | 0.20038 | [47480569120, 47482250421] |
 | 148 | 54 | 172 | 148 | 0.20039 | [-39054221178, -39052539863] |
+| 180 | 49 | 174 | 126 | 0.2005 | [5739088290672, 5739090009667] |
+| 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
 
 Within each pair of rows the input is identical. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 

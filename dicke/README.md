@@ -4,18 +4,21 @@ These are finite evaluations of particular inputs. The channel applies each noni
 
 ## Attribution and scope
 
-The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/24990550) and the low-weight adjustments and integer rounding follow [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). Their repository already reports a positive example at 124 uses and total error 0.200 and one at 240 uses and 0.201. We searched other finite parameters and implemented the checks below. We make no claim of priority for the family or optimality at any length. These checks do not use the analytic implication in the separate threshold study.
+The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/24990550) and the low-weight adjustments and integer rounding follow [Togawa-Sakico](https://github.com/Togawa-Sakico/depolarizing-threshold/tree/888ee2d434fce3c2a4c0e34b415e488ce409b799). Their repository already reports a positive example at 124 uses and total error 0.200 and one at 240 uses and 0.201. We used the same 124- and 240-qubit inputs and checked them at larger total errors. We chose the parameters for the 148- and 180-qubit cases. The 180-qubit input here uses mean parameter 49, width 1.74 and cutoff 126. The earlier 180-qubit example at 0.200 used 46, 1.76 and 110. We make no claim of priority for the family or optimality at any length. These checks do not use the analytic implication in the separate threshold study.
 
 ## Results
 
 | Qubits | Mean parameter | Width parameter | Cutoff | Total error | Enclosure for coherent information, units of $10^{-24}$ bits per block |
 |---:|---:|---:|---:|---:|---:|
+| 124 | 59 | 170 | 124 | 0.20004 | [2431100600, 2432773884] |
+| 124 | 59 | 170 | 124 | 0.20005 | [-7526922271, -7525248973] |
 | 148 | 54 | 172 | 148 | 0.20038 | [47480569120, 47482250421] |
 | 148 | 54 | 172 | 148 | 0.20039 | [-39054221178, -39052539863] |
 | 180 | 49 | 174 | 126 | 0.2005 | [5739088290672, 5739090009667] |
 | 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
+| 240 | 51 | 172 | 140 | 0.2011 | [1451282529375, 1451284340614] |
 
-Within each pair of rows the input is identical. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
+Rows of equal length use the same input. We report only a positive check at 240 uses. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 
 ## Reproduce
 
@@ -25,7 +28,7 @@ Use Python 3.12 with python-flint 0.9.0. From the repository root, run
 python -B dicke/verify.py
 ~~~
 
-The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
+To check the 240-qubit row alone, run `python -B dicke/verify.py 240_20110000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
 $$
 10^9 u_k\exp[-(k-\mu)^2/(2\mu w^2)]
 $$

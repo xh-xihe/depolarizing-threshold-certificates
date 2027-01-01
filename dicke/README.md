@@ -18,13 +18,15 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 | 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
 | 180 | 51 | 172 | 126 | 0.2006 | [2450613283196, 2450615000679] |
 | 180 | 54 | 171 | 126 | 0.2007 | [866119000390, 866120719760] |
+| 180 | 51 | 172 | 126 | 0.20085 | [-3588618740178, -3588617022382] |
 | 180 | 57 | 170 | 126 | 0.20085 | [159306667817, 159308389294] |
 | 240 | 51 | 172 | 140 | 0.2011 | [1451282529375, 1451284340614] |
 | 240 | 51 | 172 | 140 | 0.2012 | [-925788053547, -925786242202] |
 | 240 | 53 | 170 | 140 | 0.2012 | [723200923514, 723202732648] |
 | 240 | 54 | 167 | 140 | 0.2013 | [275007309943, 275009114522] |
+| 240 | 59 | 168 | 140 | 0.20145 | [59380315198, 59382125416] |
 
-At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006 and at 240 uses and total error 0.2012. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
+At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006 and at 240 uses and total error 0.2012. At 180 uses and total error 0.20085, changing the mean parameter from 51 to 57 and the width from 1.72 to 1.70 also changes the sign from negative to positive at the same cutoff. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 
 ## Reproduce
 
@@ -34,7 +36,7 @@ Use Python 3.12 with python-flint 0.9.0. From the repository root, run
 python -B dicke/verify.py
 ~~~
 
-To check the 240-qubit result at 0.2013, run `python -B dicke/verify.py 240_20130000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
+To check the 240-qubit result at 0.20145, run `python -B dicke/verify.py 240_20145000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
 $$
 10^9 u_k\exp[-(k-\mu)^2/(2\mu w^2)]
 $$

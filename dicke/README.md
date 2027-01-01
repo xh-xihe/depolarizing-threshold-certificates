@@ -11,8 +11,12 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 | Qubits | Mean parameter | Width parameter | Cutoff | Total error | Enclosure for coherent information, units of $10^{-24}$ bits per block |
 |---:|---:|---:|---:|---:|---:|
 | 124 | 59 | 170 | 124 | 0.20004 | [2431100600, 2432773884] |
+| 124 | 59 | 170 | 124 | 0.200042 | [439484257, 441157543] |
+| 124 | 59 | 170 | 124 | 0.200043 | [-556321707, -554648419] |
 | 124 | 59 | 170 | 124 | 0.20005 | [-7526922271, -7525248973] |
 | 148 | 54 | 172 | 148 | 0.20038 | [47480569120, 47482250421] |
+| 148 | 54 | 172 | 148 | 0.200385 | [4212990535, 4214671842] |
+| 148 | 54 | 172 | 148 | 0.200386 | [-4440481146, -4438799837] |
 | 148 | 54 | 172 | 148 | 0.20039 | [-39054221178, -39052539863] |
 | 180 | 49 | 174 | 126 | 0.2005 | [5739088290672, 5739090009667] |
 | 180 | 49 | 174 | 126 | 0.2006 | [-1234591171858, -1234589452737] |
@@ -30,6 +34,8 @@ The mod-three Gaussian construction follows [Henry](https://zenodo.org/records/2
 | 240 | 61 | 166 | 140 | 0.20155 | [18597916857, 18599725049] |
 | 240 | 63 | 164 | 140 | 0.20165 | [5013853084, 5015659280] |
 
+With the inputs held fixed, the signs at 124 uses differ between 0.200042 and 0.200043. At 148 uses they differ between 0.200385 and 0.200386. In each pair only the noise changes. These intervals concern the listed inputs and do not upper-bound channel capacity.
+
 At fixed length and fixed total error, the sign changes when we increase the mean parameter by 2 and decrease the width parameter by 0.02. The cutoff stays fixed. This comparison is available at 180 uses and total error 0.2006 and at 240 uses and total error 0.2012. At 180 uses and total error 0.20085, changing the mean parameter from 51 to 57 and the width from 1.72 to 1.70 also changes the sign from negative to positive at the same cutoff. The normalized reference weights may also change. A negative row limits only the specified input. Two checks use different dyadic precisions and different truncation points for the same quadrature. The table contains the wider enclosures. Both checks use FLINT.
 
 ## Reproduce
@@ -40,7 +46,7 @@ Use Python 3.12 with python-flint 0.9.0. From the repository root, run
 python -B dicke/verify.py
 ~~~
 
-To check the 240-qubit result at 0.20165, run `python -B dicke/verify.py 240_20165000`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
+To check both fixed-input sign changes, run `python -B dicke/verify.py 124_20004200 124_20004300 148_20038500 148_20038600`. The verifier deterministically regenerates the two integer vectors in [inputs.json](inputs.json) and checks both the enclosure and its sign. Assertions must be enabled. Inputs use normalized Dicke vectors $|D_{n,k}\rangle$. For row label $r=0,1$ the amplitude on $|r\rangle |D_{n,k}\rangle$ vanishes unless $k\bmod3=r$ and $k$ is at most the cutoff. Write $\mu$ for the mean parameter and $w$ for the width parameter divided by 100. Round
 $$
 10^9 u_k\exp[-(k-\mu)^2/(2\mu w^2)]
 $$

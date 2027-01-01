@@ -80,6 +80,8 @@ At 0.2214485219 we updated the profile and column coefficients using the same th
 
 At 0.2214485180 the profile and column coefficients are the same as at 0.2214485219. We recomputed the exponent and harmonic lift at the lower noise and checked the larger margin using the full raw-input replay. At 0.2214485180 the [replay](certificate_2214485180/replay.txt) covered 5,907,646 contour intervals including shared endpoints. The calculations use the same underlying interval library.
 
+At 0.2214485220 we updated the profile and column coefficients using the same three-use seed. We recomputed the exponent and harmonic lift, then verified the point from the raw inputs. This point clears the strict margin for the stated epsilon. The larger optional margin remains verified at 0.2214485180. At 0.2214485220 the [replay](certificate_2214485220/replay.txt) covered 5,907,339 contour intervals including shared endpoints. The calculations use the same underlying interval library.
+
 At 0.221448465 we varied the search step size, frequency weights and lift iteration depth. We retained the sender profile, three-use seed and height grid of 0.221448450. We used the new exponent at the new total noise in both numerical comparisons.
 
 At 0.221448450 we kept the three-use seed, integer sender profile and height grid of 0.221448405. We estimated the effect of each coefficient on the cost after several steps of the nonnegative lift solver, including the effects on neighboring heights. We constrained the values of the three complex columns at a limiting left-boundary height during each local update. We then rescored candidate waves on a finer grid and rounded the coefficients to integers. The search objective does not enter the verification.
@@ -147,6 +149,7 @@ The original experiment recorded $\Delta>4\times10^{-8}$. The [analytic inequali
 | 0.2214485202 | $1.553420186878205702190876\times10^{-9}\ \pm 8.10\times10^{-34}$ |
 | 0.2214485210 | $1.551849013751264101859586\times10^{-9}\ \pm 6.61\times10^{-34}$ |
 | 0.2214485219 | $1.314613472367738269373149\times10^{-9}\ \pm 7.59\times10^{-34}$ |
+| 0.2214485220 | $9.17245812731862334544105\times10^{-10}\ \pm 4.30\times10^{-34}$ |
 
 The [earlier run at 0.221448500](certificate_2214485/replay.txt) used a different wave and gave a margin of about $1.16344\times10^{-8}$. The table above uses the [new run](certificate_221448500/replay.txt). Both archives remain available.
 
@@ -169,7 +172,7 @@ $$
 S(q)=\frac{\arctan(2z/(z^2+g(g+2)))}{\pi/2-\arctan z}<s.
 $$
 
-At $q=0.2214485180$, the upper endpoint for $S(q)$ is $0.00888382564053568974271785653537686$. The chosen exponent is $0.00888382564054$. Rounding both to the same short decimal before comparison would lose the sign.
+At $q=0.2214485220$, the upper endpoint for $S(q)$ is $0.00888414732082368518753938190122381$. The chosen exponent is $0.00888414732083$. Rounding both to the same short decimal before comparison would lose the sign.
 
 ## 3. Conditional inference
 
